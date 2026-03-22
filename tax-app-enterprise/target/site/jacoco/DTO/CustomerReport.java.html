@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CustomerReport.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tax-app-enterprise</a> &gt; <a href="index.source.html" class="el_package">DTO</a> &gt; <span class="el_source">CustomerReport.java</span></div><h1>CustomerReport.java</h1><pre class="source lang-java linenums">package DTO;
+
+import java.math.BigDecimal;
+
+public class CustomerReport {
+    private String customerId;
+    private BigDecimal totalAmount;
+    private BigDecimal totalReportedTax;
+    private BigDecimal totalExpectedTax;
+    private BigDecimal totalTaxGap;
+    private double complianceScore;
+
+    public CustomerReport(String customerId,
+                          BigDecimal totalAmount,
+                          BigDecimal totalReportedTax,
+                          BigDecimal totalExpectedTax,
+                          BigDecimal totalTaxGap,
+<span class="fc" id="L18">                          double complianceScore) {</span>
+<span class="fc" id="L19">        this.customerId = customerId;</span>
+<span class="fc" id="L20">        this.totalAmount = totalAmount;</span>
+<span class="fc" id="L21">        this.totalReportedTax = totalReportedTax;</span>
+<span class="fc" id="L22">        this.totalExpectedTax = totalExpectedTax;</span>
+<span class="fc" id="L23">        this.totalTaxGap = totalTaxGap;</span>
+<span class="fc" id="L24">        this.complianceScore = complianceScore;</span>
+<span class="fc" id="L25">    }</span>
+
+	public String getCustomerId() {
+<span class="nc" id="L28">		return customerId;</span>
+	}
+
+	public void setCustomerId(String customerId) {
+<span class="nc" id="L32">		this.customerId = customerId;</span>
+<span class="nc" id="L33">	}</span>
+
+	public BigDecimal getTotalAmount() {
+<span class="nc" id="L36">		return totalAmount;</span>
+	}
+
+	public void setTotalAmount(BigDecimal totalAmount) {
+<span class="nc" id="L40">		this.totalAmount = totalAmount;</span>
+<span class="nc" id="L41">	}</span>
+
+	public BigDecimal getTotalReportedTax() {
+<span class="nc" id="L44">		return totalReportedTax;</span>
+	}
+
+	public void setTotalReportedTax(BigDecimal totalReportedTax) {
+<span class="nc" id="L48">		this.totalReportedTax = totalReportedTax;</span>
+<span class="nc" id="L49">	}</span>
+
+	public BigDecimal getTotalExpectedTax() {
+<span class="nc" id="L52">		return totalExpectedTax;</span>
+	}
+
+	public void setTotalExpectedTax(BigDecimal totalExpectedTax) {
+<span class="nc" id="L56">		this.totalExpectedTax = totalExpectedTax;</span>
+<span class="nc" id="L57">	}</span>
+
+	public BigDecimal getTotalTaxGap() {
+<span class="nc" id="L60">		return totalTaxGap;</span>
+	}
+
+	public void setTotalTaxGap(BigDecimal totalTaxGap) {
+<span class="nc" id="L64">		this.totalTaxGap = totalTaxGap;</span>
+<span class="nc" id="L65">	}</span>
+
+	public double getComplianceScore() {
+<span class="nc" id="L68">		return complianceScore;</span>
+	}
+
+	public void setComplianceScore(double complianceScore) {
+<span class="nc" id="L72">		this.complianceScore = complianceScore;</span>
+<span class="nc" id="L73">	}</span>
+
+    // getters and setters
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

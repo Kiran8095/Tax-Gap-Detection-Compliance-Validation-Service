@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaxResult.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tax-app-enterprise</a> &gt; <a href="index.source.html" class="el_package">com.taxapp.entity</a> &gt; <span class="el_source">TaxResult.java</span></div><h1>TaxResult.java</h1><pre class="source lang-java linenums">package com.taxapp.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
+@Entity
+<span class="pc bnc" id="L15" title="All 54 branches missed.">@Data</span>
+@Table(name = &quot;tax_results&quot;)
+public class TaxResult {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String transactionId;
+    private String customerId; 
+    public String getCustomerId() {
+<span class="nc" id="L25">		return customerId;</span>
+	}
+
+	public void setCustomerId(String customerId) {
+<span class="fc" id="L29">		this.customerId = customerId;</span>
+<span class="fc" id="L30">	}</span>
+
+	private BigDecimal expectedTax;
+    private BigDecimal taxGap;
+
+    @Enumerated(EnumType.STRING)
+    private ComplianceStatus complianceStatus;
+
+	public Long getId() {
+<span class="nc" id="L39">		return id;</span>
+	}
+
+	public void setId(Long id) {
+<span class="nc" id="L43">		this.id = id;</span>
+<span class="nc" id="L44">	}</span>
+
+	public String getTransactionId() {
+<span class="nc" id="L47">		return transactionId;</span>
+	}
+
+	public void setTransactionId(String transactionId) {
+<span class="fc" id="L51">		this.transactionId = transactionId;</span>
+<span class="fc" id="L52">	}</span>
+
+	public BigDecimal getExpectedTax() {
+<span class="fc" id="L55">		return expectedTax;</span>
+	}
+
+	public void setExpectedTax(BigDecimal expectedTax) {
+<span class="fc" id="L59">		this.expectedTax = expectedTax;</span>
+<span class="fc" id="L60">	}</span>
+
+	public BigDecimal getTaxGap() {
+<span class="nc" id="L63">		return taxGap;</span>
+	}
+
+	public void setTaxGap(BigDecimal taxGap) {
+<span class="fc" id="L67">		this.taxGap = taxGap;</span>
+<span class="fc" id="L68">	}</span>
+
+	public ComplianceStatus getComplianceStatus() {
+<span class="nc" id="L71">		return complianceStatus;</span>
+	}
+
+	public void setComplianceStatus(ComplianceStatus complianceStatus) {
+<span class="fc" id="L75">		this.complianceStatus = complianceStatus;</span>
+<span class="fc" id="L76">	}</span>
+
+	
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

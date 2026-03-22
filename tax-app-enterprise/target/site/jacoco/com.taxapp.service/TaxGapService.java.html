@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaxGapService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tax-app-enterprise</a> &gt; <a href="index.source.html" class="el_package">com.taxapp.service</a> &gt; <span class="el_source">TaxGapService.java</span></div><h1>TaxGapService.java</h1><pre class="source lang-java linenums">package com.taxapp.service;
+
+import java.math.BigDecimal;
+
+import org.springframework.stereotype.Service;
+
+import com.taxapp.entity.ComplianceStatus;
+import com.taxapp.entity.TaxResult;
+import com.taxapp.entity.Transaction;
+
+@Service
+<span class="fc" id="L12">public class TaxGapService {</span>
+    public TaxResult computeTaxGap(Transaction txn) {
+    	
+<span class="fc" id="L15">        BigDecimal expectedTax = txn.getAmount().multiply(txn.getTaxRate());</span>
+<span class="fc" id="L16">        BigDecimal reportedTax = txn.getReportedTax();</span>
+<span class="pc bpc" id="L17" title="1 of 2 branches missed.">        BigDecimal taxGap = reportedTax != null ? expectedTax.subtract(reportedTax) : null;</span>
+
+        ComplianceStatus status;
+<span class="pc bpc" id="L20" title="1 of 2 branches missed.">        if (reportedTax == null) status = ComplianceStatus.NON_COMPLIANT;</span>
+<span class="nc bnc" id="L21" title="All 2 branches missed.">        else if (taxGap.abs().compareTo(BigDecimal.ONE) &lt;= 0) status = ComplianceStatus.COMPLIANT;</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed.">        else if (taxGap.compareTo(BigDecimal.ONE) &gt; 0) status = ComplianceStatus.UNDERPAID;</span>
+<span class="nc" id="L23">        else status = ComplianceStatus.OVERPAID;</span>
+
+<span class="fc" id="L25">        TaxResult result = new TaxResult();</span>
+<span class="fc" id="L26">        result.setTransactionId(txn.getTransactionId());</span>
+<span class="fc" id="L27">        result.setCustomerId(txn.getCustomerId());</span>
+<span class="fc" id="L28">        result.setExpectedTax(expectedTax);</span>
+<span class="fc" id="L29">        result.setTaxGap(taxGap);</span>
+<span class="fc" id="L30">        result.setComplianceStatus(status);</span>
+<span class="fc" id="L31">        return result;</span>
+    }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

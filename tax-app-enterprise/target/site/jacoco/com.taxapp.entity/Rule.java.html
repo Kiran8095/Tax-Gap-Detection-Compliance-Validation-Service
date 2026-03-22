@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Rule.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tax-app-enterprise</a> &gt; <a href="index.source.html" class="el_package">com.taxapp.entity</a> &gt; <span class="el_source">Rule.java</span></div><h1>Rule.java</h1><pre class="source lang-java linenums">package com.taxapp.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+import java.util.Map;
+
+import jakarta.persistence.*;
+
+@Entity
+<span class="nc bnc" id="L12" title="All 42 branches missed.">@Data</span>
+@Table(name = &quot;rules&quot;)
+public class Rule {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long ruleId;
+
+    private String ruleName;
+    @Column(columnDefinition = &quot;LONGTEXT&quot;)
+    private String configJson;
+    @Enumerated(EnumType.STRING)
+<span class="nc" id="L23">    private Severity severity;</span>
+    private boolean enabled;
+<span class="fc" id="L25">    public Rule() {</span>
+		
+<span class="fc" id="L27">	}</span>
+<span class="nc" id="L28">	public Rule(String ruleName, Severity severity, boolean enabled, String configJson) {</span>
+<span class="nc" id="L29">        this.ruleName = ruleName;</span>
+<span class="nc" id="L30">        this.severity = severity;</span>
+<span class="nc" id="L31">        this.enabled = enabled;</span>
+<span class="nc" id="L32">        this.configJson = configJson;</span>
+<span class="nc" id="L33">    }</span>
+	public Long getRuleId() {
+<span class="nc" id="L35">		return ruleId;</span>
+	}
+	public void setRuleId(Long ruleId) {
+<span class="nc" id="L38">		this.ruleId = ruleId;</span>
+<span class="nc" id="L39">	}</span>
+	public String getRuleName() {
+<span class="fc" id="L41">		return ruleName;</span>
+	}
+	public void setRuleName(String ruleName) {
+<span class="fc" id="L44">		this.ruleName = ruleName;</span>
+<span class="fc" id="L45">	}</span>
+	public String getConfigJson() {
+<span class="fc" id="L47">		return configJson;</span>
+	}
+	public void setConfigJson(String configJson) {
+<span class="fc" id="L50">		this.configJson = configJson;</span>
+<span class="fc" id="L51">	}</span>
+	public boolean isEnabled() {
+<span class="nc" id="L53">		return enabled;</span>
+	}
+	public void setEnabled(boolean enabled) {
+<span class="fc" id="L56">		this.enabled = enabled;</span>
+<span class="fc" id="L57">	}</span>
+	
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

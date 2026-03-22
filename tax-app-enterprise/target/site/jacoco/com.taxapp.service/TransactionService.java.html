@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransactionService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tax-app-enterprise</a> &gt; <a href="index.source.html" class="el_package">com.taxapp.service</a> &gt; <span class="el_source">TransactionService.java</span></div><h1>TransactionService.java</h1><pre class="source lang-java linenums">
+package com.taxapp.service;
+import org.json.JSONException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
+
+import com.taxapp.entity.Rule;
+import com.taxapp.entity.Severity;
+import com.taxapp.entity.TaxResult;
+import com.taxapp.entity.Transaction;
+import com.taxapp.entity.ValidationStatus;
+
+import com.taxapp.repository.TransactionRepository;
+
+
+import DTO.TransactionResult;
+import DTO.ValidationResult;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class TransactionService {
+    private final TransactionRepository transactionRepo;
+    private final TaxGapService taxGapService;
+    private final RuleEngineService ruleEngine;
+    private final AuditService auditService;
+    private final  ExceptionService exceptionService;
+   
+
+    public TransactionService(TransactionRepository transactionRepo,
+                              TaxGapService taxGapService,
+                              RuleEngineService ruleEngine,
+                              AuditService auditService,
+                              ExceptionService exceptionService
+<span class="fc" id="L38">                             ) {</span>
+<span class="fc" id="L39">        this.transactionRepo = transactionRepo;</span>
+<span class="fc" id="L40">        this.taxGapService = taxGapService;</span>
+<span class="fc" id="L41">        this.ruleEngine = ruleEngine;</span>
+<span class="fc" id="L42">        this.auditService = auditService;</span>
+<span class="fc" id="L43">        this.exceptionService=exceptionService;</span>
+       
+<span class="fc" id="L45">    }</span>
+
+    public List&lt;TransactionResult&gt; processTransactions(List&lt;Transaction&gt; txns) throws JSONException  {
+<span class="fc" id="L48">        List&lt;TransactionResult&gt; results = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">        for (Transaction txn : txns) {</span>
+        	//ValidationResult validation = validate(txn);
+<span class="fc" id="L51">        	List&lt;ValidationResult&gt; errors = validate(txn);</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        	if (errors.isEmpty())</span>
+             {
+<span class="fc" id="L54">                txn.setValidationStatus(ValidationStatus.SUCCESS);</span>
+<span class="fc" id="L55">                transactionRepo.save(txn);</span>
+
+<span class="fc" id="L57">                TaxResult taxResult = taxGapService.computeTaxGap(txn);</span>
+<span class="fc" id="L58">                transactionRepo.save(taxResult);</span>
+<span class="fc" id="L59">                ruleEngine.executeRules(txn);</span>
+<span class="fc" id="L60">                auditService.logEvent(&quot;TAX_COMPUTATION&quot;, txn.getTransactionId(), taxResult);</span>
+
+<span class="fc" id="L62">                results.add(new TransactionResult(txn, taxResult));</span>
+<span class="fc" id="L63">            } else {</span>
+<span class="fc" id="L64">                txn.setValidationStatus(ValidationStatus.FAILURE);</span>
+<span class="fc" id="L65">                transactionRepo.save(txn);</span>
+<span class="fc" id="L66">                auditService.logEvent(&quot;VALIDATION_FAILURE&quot;, txn.getTransactionId(), txn.getFailureReason());</span>
+                
+<span class="fc bfc" id="L68" title="All 2 branches covered.">                for (ValidationResult error : errors) {</span>
+<span class="fc" id="L69">                    exceptionService.logException(</span>
+<span class="fc" id="L70">                        txn.getTransactionId(),</span>
+<span class="fc" id="L71">                        txn.getCustomerId(),</span>
+<span class="fc" id="L72">                        error.getRuleName(),</span>
+<span class="fc" id="L73">                        error.getSeverity(),</span>
+<span class="fc" id="L74">                        error.getReason()</span>
+                    );
+<span class="fc" id="L76">                }</span>
+<span class="fc" id="L77">                results.add(new TransactionResult(txn, null));</span>
+            }
+<span class="fc" id="L79">        }</span>
+<span class="fc" id="L80">        return results;</span>
+    }
+
+    private List&lt;ValidationResult&gt; validate(Transaction txn) {
+<span class="fc" id="L84">    	List&lt;ValidationResult&gt; errors = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L85" title="All 4 branches covered.">    	   if (txn.getAmount() == null || txn.getAmount().compareTo(BigDecimal.ZERO) &lt;= 0) {</span>
+<span class="fc" id="L86">    		   errors.add(new ValidationResult(false,&quot;AmountValidation&quot;, Severity.HIGH, &quot;Invalid amount&quot;));</span>
+    	    }
+<span class="fc bfc" id="L88" title="All 2 branches covered.">    	   if (txn.getDate() == null) {</span>
+<span class="fc" id="L89">    	        errors.add(new ValidationResult(false,&quot;DateValidation&quot;, Severity.MEDIUM, &quot;Invalid date&quot;));</span>
+    	    }
+<span class="fc bfc" id="L91" title="All 2 branches covered.">    	    if (txn.getReportedTax() == null) {</span>
+<span class="fc" id="L92">    	        errors.add(new ValidationResult(false,&quot;ReportedTaxValidation&quot;, Severity.MEDIUM, &quot;Reported tax missing&quot;));</span>
+    	    }
+<span class="pc bpc" id="L94" title="1 of 4 branches missed.">    	    if (txn.getTaxRate() == null || txn.getTaxRate().compareTo(BigDecimal.ZERO) &lt;= 0) {</span>
+<span class="fc" id="L95">    	        errors.add(new ValidationResult(false,&quot;TaxRateValidation&quot;, Severity.HIGH, &quot;Invalid tax rate&quot;));</span>
+    	    }
+<span class="fc bfc" id="L97" title="All 2 branches covered.">    	    if (txn.getTransactionType() == null) {</span>
+<span class="fc" id="L98">    	        errors.add(new ValidationResult(false,&quot;TransactionTypeValidation&quot;, Severity.LOW, &quot;Invalid transaction type&quot;));</span>
+    	    }
+<span class="fc" id="L100">    	    return errors;</span>
+    }
+    
+    
+    public List&lt;Transaction&gt; getAllTransactions() {
+<span class="fc" id="L105">        return transactionRepo.findAll();</span>
+    }
+
+	public List&lt;Transaction&gt; getByCustomerId(String id) {
+		
+<span class="fc" id="L110">		return transactionRepo.findByCustomerId(id);</span>
+	}
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

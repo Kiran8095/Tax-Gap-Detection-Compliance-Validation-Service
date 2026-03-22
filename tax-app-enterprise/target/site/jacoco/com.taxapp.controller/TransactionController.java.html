@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransactionController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tax-app-enterprise</a> &gt; <a href="index.source.html" class="el_package">com.taxapp.controller</a> &gt; <span class="el_source">TransactionController.java</span></div><h1>TransactionController.java</h1><pre class="source lang-java linenums">
+package com.taxapp.controller;
+import java.util.List;
+
+import jakarta.validation.Valid;
+
+import org.json.JSONException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import lombok.RequiredArgsConstructor;
+import com.taxapp.entity.Transaction;
+import com.taxapp.service.TransactionService;
+
+import DTO.TransactionResult;
+
+@RestController
+@RequestMapping(&quot;/transactions&quot;)
+@Validated 
+public class TransactionController {
+	 private final TransactionService service;
+
+	    // Constructor injection (Spring will auto-wire this)
+<span class="nc" id="L25">	    public TransactionController(TransactionService service) {</span>
+<span class="nc" id="L26">	        this.service = service;</span>
+<span class="nc" id="L27">	    }</span>
+
+	    
+	    @PostMapping(&quot;/upload&quot;)
+	    public ResponseEntity&lt;List&lt;TransactionResult&gt;&gt; upload(
+	            @RequestBody List&lt;@Valid Transaction&gt; txns) throws JSONException {
+
+<span class="nc" id="L34">	        return ResponseEntity.ok(service.processTransactions(txns));</span>
+	    }
+	    
+	    
+	    
+	    @GetMapping(&quot;/ping&quot;)
+<span class="nc" id="L40">	    public String ping() { return &quot;pong&quot;; }</span>
+      
+	    @GetMapping
+	    public ResponseEntity&lt;List&lt;Transaction&gt;&gt; getAllTransactions() {
+<span class="nc" id="L44">	        return ResponseEntity.ok(service.getAllTransactions());</span>
+	    }
+	    
+	    @GetMapping(&quot;/customer/{id}&quot;)
+	    public ResponseEntity&lt;List&lt;Transaction&gt;&gt; getByCustomer(@PathVariable String id) {
+<span class="nc" id="L49">	        return ResponseEntity.ok(service.getByCustomerId(id));</span>
+	    }
+	    
+	   
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

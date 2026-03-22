@@ -1,0 +1,7 @@
+com\taxapp\service\RuleEngineServiceTest.class
+com\taxapp\service\AuditServiceTest.class
+com\taxapp\service\ExceptionServiceTest.class
+com\taxapp\service\TransactionServiceTest.class
+com\taxapp\service\CustomUserDetailsServiceTest.class
+com\taxapp\service\ReportServiceTest.class
+com\taxapp\service\TaxGapServiceTest.class
